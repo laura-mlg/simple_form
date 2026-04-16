@@ -1,0 +1,97 @@
+# This configuration was generated with the setup-qlty-toml skill.
+# For reference: https://docs.qlty.sh/qlty-toml
+config_version = "0"
+
+exclude_patterns = [
+  "*_min.*",
+  "*-min.*",
+  "*.min.*",
+  "**/.yarn/**",
+  "**/*.d.ts",
+  "**/bower_components/**",
+  "**/build/**",
+  "**/deps/**",
+  "**/dist/**",
+  "**/extern/**",
+  "**/external/**",
+  "**/generated/**",
+  "**/Godeps/**",
+  "**/node_modules/**",
+  "**/protos/**",
+  "**/target/**",
+  "**/vendor/**",
+]
+
+test_patterns = [
+  "**/test/**",
+  "**/spec/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*_test.*",
+  "**/*_spec.*",
+  "**/test_*.*",
+  "**/spec_*.*",
+]
+
+[smells]
+mode = "comment"
+
+# REQUIRED — points to the built-in Qlty plugin registry. Do not omit this block.
+[[source]]
+name = "default"
+default = true
+
+# Language linters
+[[plugin]]
+name = "rubocop"
+package_file = "Gemfile"
+package_filters = ["rubocop"]
+drivers = [
+  "lint",
+]
+
+[[plugin]]
+name = "haml-lint"
+mode = "comment"
+
+[[plugin]]
+name = "reek"
+mode = "comment"
+
+# Security scanners
+[[plugin]]
+name = "trufflehog"
+
+[[plugin]]
+name = "osv-scanner"
+
+[[plugin]]
+name = "trivy"
+drivers = [
+  "config",
+  "vuln",
+]
+
+# Cross-language tools
+[[plugin]]
+name = "actionlint"
+
+[[plugin]]
+name = "zizmor"
+
+[[plugin]]
+name = "ripgrep"
+mode = "comment"
+
+# Triage rules: rubocop is already enforced in CI.
+# Set Style/* and Layout/* to monitor mode so they are visible on Qlty Cloud
+# but do not post GitHub comments — keep security and bug-finding cops active.
+[[triage]]
+plugins = ["rubocop"]
+rules = ["Style/"]
+set.mode = "monitor"
+
+[[triage]]
+plugins = ["rubocop"]
+rules = ["Layout/"]
+set.mode = "monitor"
